@@ -107,7 +107,7 @@ $ sudo nginx
 
 ## 9.验证
 ```
-$ curl -x socks5://\<ip\>:1081 www.google.com
+$ curl -x socks5://<ip>:1081 www.google.com
 ```
 (如果返回的HTML正常则表示链接成功)
 
