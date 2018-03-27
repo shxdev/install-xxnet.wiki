@@ -64,7 +64,7 @@ $ sudo pip install pyOpenSSL
 $ cd ~/setup/
 $ unzip -x xx-net-3.11.3.zip
 $ cd XX-Net-3.11.3
-$ sudo ./xx_net.sh && sudo ./xx_net.sh stop
+$ sudo ./xx_net.sh
 $ sudo vi data/launcher/config.yaml
 	(修改allow_remote_connect值为1)
 	launcher: {allow_remote_connect: 1, control_port: 8085, last_run_version: 3.11.3,
