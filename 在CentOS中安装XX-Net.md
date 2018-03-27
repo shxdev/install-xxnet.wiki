@@ -108,3 +108,8 @@ $ sudo nginx
 ## 9.验证
 $ curl -x socks5://\<ip\>:1081 www.google.com
 (如果返回的HTML正常则表示链接成功)
+
+## 10.修改防火墙策略 and 启动防火墙
+$ sudo iptables -I INPUT -p tcp --dport 1081 -j ACCEPT
+$ sudo /etc/rc.d/init.d/iptables save
+$ sudo service iptables restart
