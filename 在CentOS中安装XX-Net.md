@@ -11,7 +11,7 @@
 	root    ALL=(ALL)       ALL
 	op      ALL=(ALL)       ALL
 
-	Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin/
+	Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/usr/local/bin/:/usr/local/sbin/
 
 # chmod -w /etc/sudoers
 ```
@@ -24,19 +24,19 @@ $ cd ~/setup
 
 ## 3.安装必要软件库
 ```
-$ sudo yum install -y gcc gcc-c++ autoconf automake wget openssl openssl-devel
+$ sudo yum install -y gcc gcc-c++ autoconf automake wget openssl openssl-devel pcre pcre-devel
 ```
 
 ## 4.下载软件
 ```
-$ curl https://www.python.org/ftp/python/2.7.14/Python-2.7.14.tgz > Python-2.7.14.tgz && curl https://codeload.github.com/XX-net/XX-Net/zip/3.11.3 > xx-net-3.11.3.zip && wget https://bootstrap.pypa.io/get-pip.py
+$ curl https://www.python.org/ftp/python/2.7.14/Python-2.7.14.tgz > Python-2.7.14.tgz && curl https://codeload.github.com/XX-net/XX-Net/zip/3.11.3 > xx-net-3.11.3.zip && wget https://bootstrap.pypa.io/get-pip.py && curl http://nginx.org/download/nginx-1.13.10.tar.gz > nginx-1.13.10.tar.gz
 ```
 ## 5.安装Python2.7
 ```
 $ cd ~/setup
 $ tar -xzvf Python-2.7.14.tgz
 $ vi Python-2.7.14/Modules/Setup.dist
-(取消下面几行的注释)
+	(取消下面几行的注释)
 	_socket socketmodule.c timemodule.c
 
 	_ssl _ssl.c \
@@ -78,3 +78,33 @@ $ sudo service iptables stop
 ![](https://github.com/shxdev/install-xxnet/blob/master/images/A1-1.png)
 输入用户名口令进行登录  
 ![](https://github.com/shxdev/install-xxnet/blob/master/images/A1-2.png)
+
+## 8.安装Nginx反向代理
+```
+$ cd ~/setup
+$ tar -xzvf nginx-1.13.10.tar.gz
+$ cd nginx-1.13.10
+$ ./configure --with-stream --prefix=/usr/local
+$ make && sudo make install
+$ sudo vi /usr/local/conf/nginx.conf
+	(在文件末尾“http域之外”，添加下列内容)
+stream {
+    upstream xxnet_socks {
+        hash $remote_addr consistent;
+        server 127.0.0.1:1080 weight=5 max_fails=3 fail_timeout=30s;
+    }
+    server {
+        listen 1081;
+       proxy_connect_timeout 1s;
+       proxy_timeout 3s;
+       proxy_pass xxnet_socks;
+    }
+
+}
+
+$ sudo nginx
+```
+
+## 9.验证
+$ curl -x socks5://<ip>:1081 www.google.com
+(如果返回的HTML正常则表示链接成功)
