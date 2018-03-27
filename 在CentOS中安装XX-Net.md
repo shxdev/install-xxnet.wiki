@@ -73,7 +73,7 @@ $ sudo service iptables stop
 ```
 
 ## 7.登录X-Tunnel
-通过浏览器访问 "http://<ip>:8085"  
+通过浏览器访问 "http://\<ip\>:8085"  
 左边菜单找到"X-TUNNEL->配置"  
 ![](https://github.com/shxdev/install-xxnet/blob/master/images/A1-1.png)
 输入用户名口令进行登录  
