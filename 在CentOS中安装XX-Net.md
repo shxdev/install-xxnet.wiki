@@ -1,5 +1,5 @@
-# XX-Net部署手册 for CentOS  
-## 1. 创建操作用户并设置sudo权限  
+# XX-Net部署手册 for CentOS   
+## 1. 创建操作用户并设置sudo权限(如已有非root用户请从第2步开始)  
 ```
 # useradd -d /home/op op
 # passwd op
